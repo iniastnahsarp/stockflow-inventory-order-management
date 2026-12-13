@@ -1,108 +1,151 @@
-\# StockFlow – Inventory \& Order Management System
+# StockFlow – Inventory & Order Management System
+
+StockFlow is a beginner-friendly full-stack web application for managing products, monitoring inventory, and creating customer orders.
+
+The application provides a React dashboard connected to a Spring Boot REST API and PostgreSQL database.
+
+## Features
+
+- Dashboard with inventory statistics
+- Add and view products
+- Product CRUD REST APIs
+- Create customer orders
+- Automatic order total calculation
+- Automatic stock deduction when an order is placed
+- Stock availability validation
+- Low-stock monitoring
+- PostgreSQL database integration
 
+## Technology Stack
 
+**Frontend**
+- React
+- JavaScript
+- CSS
+- Vite
+- Axios
 
-StockFlow is a full-stack web application designed to manage products, inventory, suppliers, customers, and orders.
+**Backend**
+- Java 21
+- Spring Boot
+- Spring Data JPA
+- REST APIs
+- Maven
 
+**Database**
+- PostgreSQL
 
+**Tools**
+- Git
+- GitHub
+- VS Code
 
-\## Technology Stack
+## Project Architecture
 
+```text
+StockFlow/
+├── backend/
+│   └── src/main/java/com/stockflow/
+│       ├── controller/
+│       ├── entity/
+│       ├── repository/
+│       └── service/
+├── frontend/
+│   └── src/
+│       ├── services/
+│       ├── App.jsx
+│       └── App.css
+├── database/
+├── docs/
+└── README.md
+```
 
+## REST API Endpoints
 
-\### Frontend
+### Products
 
-\- HTML5
+| Method | Endpoint | Description |
+|---|---|---|
+| GET | `/api/products` | Get all products |
+| GET | `/api/products/{id}` | Get product by ID |
+| POST | `/api/products` | Add a product |
+| PUT | `/api/products/{id}` | Update a product |
+| DELETE | `/api/products/{id}` | Delete a product |
 
-\- CSS3
+### Orders
 
-\- JavaScript
+| Method | Endpoint | Description |
+|---|---|---|
+| GET | `/api/orders` | Get all orders |
+| POST | `/api/orders` | Create an order |
 
-\- React
+### Health
 
-\- TypeScript
+| Method | Endpoint | Description |
+|---|---|---|
+| GET | `/api/health` | Check application status |
 
+## Setup and Run
 
+### Prerequisites
 
-\### Backend
+- Java 21
+- Node.js and npm
+- PostgreSQL
+- Git
 
-\- Java 21
+### 1. Clone the repository
 
-\- Spring Boot
+```bash
+git clone https://github.com/iniastnahsarp/stockflow-inventory-order-management.git
+cd stockflow-inventory-order-management
+```
 
-\- Spring Security
+### 2. Configure the database
 
-\- REST APIs
+Create a PostgreSQL database named:
 
-\- Spring Data JPA
+```sql
+CREATE DATABASE stockflow_db;
+```
 
+Configure the database connection in:
 
+`backend/src/main/resources/application.properties`
 
-\### Database
+Set your database password through the `DB_PASSWORD` environment variable.
 
-\- PostgreSQL
+### 3. Run the backend
 
-\- SQL
+```bash
+cd backend
+mvnw.cmd spring-boot:run
+```
 
+Backend runs at:
 
+`http://localhost:8080`
 
-\### Testing
+### 4. Run the frontend
 
-\- JUnit 5
+Open another terminal:
 
-\- Mockito
+```bash
+cd frontend
+npm install
+npm run dev
+```
 
-\- React Testing Library
+Frontend runs at:
 
+`http://localhost:5173`
 
+## Project Status
 
-\### Tools \& Deployment
+Core product management, inventory tracking, and order creation features are implemented.
 
-\- Git \& GitHub
+This project is being developed as a practical Java full-stack portfolio project.
 
-\- Docker
+## Author
 
-\- AWS
-
-
-
-\## Core Features
-
-
-
-\- User Authentication and Authorization
-
-\- Dashboard
-
-\- Product Management
-
-\- Category Management
-
-\- Supplier Management
-
-\- Customer Management
-
-\- Inventory Management
-
-\- Order Management
-
-\- Stock Tracking
-
-\- Reports and Search
-
-
-
-\## Architecture
-
-
-
-Modular Monolithic Architecture with separate frontend and backend applications.
-
-
-
-\## Project Status
-
-
-
-Under Development.
-
+Developed as a full-stack learning and portfolio project.
