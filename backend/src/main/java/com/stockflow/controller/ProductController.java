@@ -13,7 +13,7 @@ import java.util.List;
     "http://localhost:5173",
     "https://stockflow-inventory-order-management.pages.dev"
 })
-@RestControllers
+@RestController
 @RequestMapping("/api/products")
 public class ProductController {
 
