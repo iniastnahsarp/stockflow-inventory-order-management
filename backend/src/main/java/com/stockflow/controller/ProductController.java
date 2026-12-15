@@ -9,8 +9,11 @@ import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 
-@CrossOrigin(origins = "http://localhost:5173")
-@RestController
+@CrossOrigin(origins = {
+    "http://localhost:5173",
+    "https://stockflow-inventory-order-management.pages.dev"
+})
+@RestControllers
 @RequestMapping("/api/products")
 public class ProductController {
 
